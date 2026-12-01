@@ -20,7 +20,7 @@ npm run preview
 
 GitHub üzerinden yayın için kaynak dosyalar ve `package-lock.json` depoya aktarılır; kurulum komutu `npm ci`, derleme komutu `npm run build`, yayın klasörü `dist` olur. `node_modules`, `dist`, yerel ortam/hosting ayarları ve blog kapaklarının özgün PNG kopyaları Git dışında tutulur. Web görselleri ile üretim promptları kaynakta kalır.
 
-Yayın akışı Node.js 24 kullanır (`.nvmrc`). Yerelde varsayılan kök yol `/` olur. `VITE_BASE_PATH=/arnevo-website/` ile yapılan derlemede sayfa bağlantıları, ortak header/footer görselleri, responsive görseller, CSS varlıkları ve paylaşım metaverisi GitHub Pages alt yoluna uyarlanır.
+Yayın akışı Node.js 24 kullanır (`.nvmrc`). Yerelde varsayılan kök yol `/` olur. `VITE_BASE_PATH=/arnevo-website/` ile yapılan derlemede sayfa bağlantıları, ortak header/footer görselleri, responsive görseller, CSS varlıkları GitHub Pages alt yoluna uyarlanır. Paylaşım etiketleri üretim adresi olarak `https://arnevo.co` kullanır.
 
 GitHub deposu: `Arnevo-Creative/arnevo-website`. `.github/workflows/deploy-pages.yml`, `main` dalına gönderilen değişiklikleri `npm ci` ile kurar, GitHub Pages'in bildirdiği taban yolla derler, `npm run check:build` ile tüm sayfaların ve yerel bağlantıların çıktıda bulunduğunu doğrular, ardından `dist/` çıktısını Pages'e yayınlar. Yayın kaynağı GitHub Actions olmalıdır. Varsayılan hedef `https://arnevo-creative.github.io/arnevo-website/`; özel alan adı GitHub Pages ayarından bağlanırsa taban yol otomatik olarak köke döner.
 
@@ -74,14 +74,14 @@ Teklif CTA'ları `/iletisim#iletisim-bilgileri` bölümündeki doğrudan iletiş
 - `src/blog/render.js`: liste kartları, ana sayfa vitrini ve detay sayfaları. Vite başlarken ve derlemede `blog/{slug}/index.html` dosyalarını üretir; bu dosyalar yerine JSON kaynaklarını düzenleyin.
 - `blog/index.html`, `src/blog.css`, `src/blog.js`: kategori filtreleri, Türkçe karakterlerle arama, sonuç sayısı ve boş sonuç durumu. Arama/kategori seçimi URL'de saklanır. JavaScript kapalıyken tüm yazılar okunabilir.
 - Detay sayfalarında bölüm bağlantıları, iki ilgili yazı, ilgili hizmet ve iletişim bağlantıları; başlık/açıklama meta bilgileri ve BlogPosting yapılandırılmış verisi bulunur.
-- Paylaşım görsellerinin kök dizine göre URL'leri, sitenin yayınlandığı alan adı altında çözülür. Mevcut projede canonical veya alan adı yapılandırması bulunmadığından yeni bir yayın alan adı varsayılmamıştır.
+- Vite tüm sayfaların statik HTML çıktısına Open Graph ve Twitter etiketleri ekler. `src/render-social-metadata.js` sayfaya özgü metinleri ve ortak `/assets/arnevo-social.png` paylaşım görselini kullanır.
 
 ### Özgün blog görselleri
 
 12 kapak, yerleşik `image_gen` aracıyla her yazı için ayrı üretildi. Arnevo'nun petrol yeşili, mint, mor ve krom malzeme dili kullanıldı. Üretim prompt seti ve dosya eşlemesi: `artifacts/blog-images/prompts.json`.
 
 - Tam boyutlu özgün PNG'ler: `artifacts/blog-images/` (üretim sunucusuna kopyalanmaz).
-- Web için 480, 720, 1080 ve 1440 px WebP sürümleri: `public/assets/blog/`. Sosyal paylaşım metaverisinde kullanılan JPEG adresleri 1200 px olarak korunur.
+- Web için 480, 720, 1080 ve 1440 px WebP sürümleri: `public/assets/blog/`.
 - Sayfalar responsive `srcset`, boyut bilgisi ve ekranın aşağısındaki görseller için lazy loading kullanır. Kompozisyon korunarak boyutlandırma ve dosya sıkıştırması uygulanmıştır.
 
 Yazıların yayın tarihi 15 Kasım 2026; yazar adı Arnevo Creative Studio'dur. İçerikler genel tasarım rehberleridir; gerçek müşteri vakası veya ölçülmüş performans iddiası içermez.

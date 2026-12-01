@@ -9,6 +9,7 @@ import { catalogServices } from './src/service-catalog/data.js';
 import { generateServicePages, renderServiceMenu } from './src/service-catalog/render.js';
 import { renderFooter } from './src/render-footer.js';
 import { renderOptimizedImages } from './src/render-images.js';
+import { renderSocialMetadata } from './src/render-social-metadata.js';
 
 const root = new URL('./', import.meta.url);
 const file = path => fileURLToPath(new URL(path, root));
@@ -59,7 +60,7 @@ export default defineConfig({
         ...renderContactContent(),
         ...renderBlogContent(),
       };
-      const rendered = renderOptimizedImages(html.replace(/<!-- arnevo:([\w-]+) -->/g, (marker, name) => {
+      const rendered = renderOptimizedImages(renderSocialMetadata(html, pagePath).replace(/<!-- arnevo:([\w-]+) -->/g, (marker, name) => {
         if (!(name in partials)) throw new Error(`Unknown Arnevo partial: ${name}`);
         return partials[name];
       }), base);
